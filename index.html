@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#f8fafc" />
+    
+    <!-- PWA Settings -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="AI Handbook" />
+    
+    <title>The AI Prompting Handbook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              paper: 'rgb(var(--color-paper) / <alpha-value>)',
+              ink: {
+                50: 'rgb(var(--color-ink-50) / <alpha-value>)',
+                100: 'rgb(var(--color-ink-100) / <alpha-value>)',
+                200: 'rgb(var(--color-ink-200) / <alpha-value>)',
+                300: 'rgb(var(--color-ink-300) / <alpha-value>)',
+                400: 'rgb(var(--color-ink-400) / <alpha-value>)',
+                500: 'rgb(var(--color-ink-500) / <alpha-value>)',
+                600: 'rgb(var(--color-ink-600) / <alpha-value>)',
+                700: 'rgb(var(--color-ink-700) / <alpha-value>)',
+                800: 'rgb(var(--color-ink-800) / <alpha-value>)',
+                900: 'rgb(var(--color-ink-900) / <alpha-value>)',
+                950: 'rgb(var(--color-ink-950) / <alpha-value>)',
+              },
+              primary: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                200: '#bfdbfe',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8',
+                800: '#1e40af',
+                900: '#1e3a8a',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Merriweather', 'serif'],
+              mono: ['Fira Code', 'monospace'],
+            },
+            backgroundImage: {
+              'professional-gradient': 'linear-gradient(135deg, rgb(var(--color-paper)) 0%, rgb(var(--color-ink-50)) 100%)',
+              'subtle-mesh': 'radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.03) 0%, transparent 20%), radial-gradient(circle at 90% 80%, rgba(30, 58, 138, 0.03) 0%, transparent 20%)',
+            }
+          },
+        },
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:wght@300;400;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        /* Light Mode Defaults */
+        --color-paper: 255 255 255;      /* #ffffff */
+        --color-ink-50: 248 250 252;     /* #f8fafc */
+        --color-ink-100: 241 245 249;
+        --color-ink-200: 226 232 240;
+        --color-ink-300: 203 213 225;
+        --color-ink-400: 148 163 184;
+        --color-ink-500: 100 116 139;
+        --color-ink-600: 71 85 105;
+        --color-ink-700: 51 65 85;
+        --color-ink-800: 30 41 59;
+        --color-ink-900: 15 23 42;       /* #0f172a - Dark Text */
+        --color-ink-950: 2 6 23;
+      }
+      
+      .dark {
+        /* Dark Mode Semantic Mapping */
+        --color-paper: 2 6 23;           /* Slate 950 - Main Background */
+        --color-ink-50: 15 23 42;        /* Slate 900 - Subtle Background/Card */
+        --color-ink-100: 30 41 59;       /* Slate 800 - Borders/Hover */
+        --color-ink-200: 51 65 85;       /* Slate 700 */
+        --color-ink-300: 71 85 105;
+        --color-ink-400: 100 116 139;    /* Muted Text */
+        --color-ink-500: 148 163 184;
+        --color-ink-600: 203 213 225;
+        --color-ink-700: 226 232 240;
+        --color-ink-800: 241 245 249;
+        --color-ink-900: 248 250 252;    /* Slate 50 - Light Text */
+        --color-ink-950: 255 255 255;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: rgb(var(--color-ink-50));
+        color: rgb(var(--color-ink-900));
+        line-height: 1.6;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Merriweather', serif;
+        color: rgb(var(--color-ink-900));
+      }
+      /* PWA Install Prompt hidden by default */
+      #install-prompt {
+        display: none;
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgb(var(--color-ink-50));
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgb(var(--color-ink-300));
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgb(var(--color-ink-400));
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0"
+  }
+}
+</script>
+<!-- Dynamic PWA Manifest Injection -->
+<script>
+  const manifest = {
+    "name": "AI Prompting Handbook",
+    "short_name": "AI Handbook",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#ffffff",
+    "description": "Professional guide to AI prompting.",
+    "icons": [
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg",
+        "sizes": "192x192",
+        "type": "image/svg+xml"
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg",
+        "sizes": "512x512",
+        "type": "image/svg+xml"
+      }
+    ]
+  };
+  const stringManifest = JSON.stringify(manifest);
+  const blob = new Blob([stringManifest], {type: 'application/json'});
+  const manifestURL = URL.createObjectURL(blob);
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = manifestURL;
+  document.head.appendChild(link);
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Simple Service Worker for offline capability
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+           // We are registering a dummy SW for PWA installability requirements
+           // In a real build, this would handle caching strategies
+           const swCode = `
+             self.addEventListener('install', (e) => {
+               e.waitUntil(self.skipWaiting());
+             });
+             self.addEventListener('activate', (e) => {
+               e.waitUntil(self.clients.claim());
+             });
+             self.addEventListener('fetch', (e) => {});
+           `;
+           const blob = new Blob([swCode], {type: 'text/javascript'});
+           const swUrl = URL.createObjectURL(blob);
+           navigator.serviceWorker.register(swUrl)
+             .then(reg => console.log('SW registered'))
+             .catch(err => console.log('SW failed', err));
+        });
+      }
+    </script>
+  </body>
+</html>
