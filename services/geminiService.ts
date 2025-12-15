@@ -1,11 +1,11 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { PromptImprovementResult } from "../types";
 
-// Initialize Gemini API
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-
 export const improveUserPrompt = async (originalPrompt: string): Promise<PromptImprovementResult> => {
   try {
+    // Initialize Gemini API inside the function to avoid top-level crashes
+    // if process.env is not fully available during module evaluation.
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
     const model = 'gemini-2.5-flash';
 
     const response = await ai.models.generateContent({
