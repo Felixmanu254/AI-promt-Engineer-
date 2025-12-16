@@ -2,7 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg" />
+    <!-- Placeholder for favicon, will be updated by script below -->
+    <link rel="icon" id="favicon" type="image/svg+xml" href="" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="theme-color" content="#f8fafc" />
     
@@ -142,8 +143,28 @@
   }
 }
 </script>
-<!-- Dynamic PWA Manifest Injection -->
+<!-- Dynamic Logo & PWA Manifest Injection -->
 <script>
+  // 1. Generate Custom SVG Logo (Brand: "Ai" in box)
+  // Matching color: #0f172a (ink-900)
+  const svgLogo = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="100" fill="#0f172a"/><text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-family="serif" font-weight="bold" font-size="280" fill="#ffffff" dy=".05em">Ai</text></svg>`;
+  
+  // Convert to Data URI
+  const logoUrl = `data:image/svg+xml;base64,${btoa(svgLogo)}`;
+
+  // 2. Set Favicon
+  const favicon = document.getElementById('favicon');
+  if(favicon) {
+      favicon.href = logoUrl;
+  }
+  
+  // Also add Apple Touch Icon dynamically
+  const appleIcon = document.createElement('link');
+  appleIcon.rel = 'apple-touch-icon';
+  appleIcon.href = logoUrl;
+  document.head.appendChild(appleIcon);
+
+  // 3. Create Manifest
   const manifest = {
     "name": "AI Prompting Handbook",
     "short_name": "AI Handbook",
@@ -154,17 +175,18 @@
     "description": "Professional guide to AI prompting.",
     "icons": [
       {
-        "src": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg",
+        "src": logoUrl,
         "sizes": "192x192",
         "type": "image/svg+xml"
       },
       {
-        "src": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg",
+        "src": logoUrl,
         "sizes": "512x512",
         "type": "image/svg+xml"
       }
     ]
   };
+  
   const stringManifest = JSON.stringify(manifest);
   const blob = new Blob([stringManifest], {type: 'application/json'});
   const manifestURL = URL.createObjectURL(blob);
