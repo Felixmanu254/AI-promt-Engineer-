@@ -2,8 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- Placeholder for favicon, will be updated by script below -->
-    <link rel="icon" id="favicon" type="image/svg+xml" href="" />
+    <!-- Direct Data URI for Favicon to ensure immediate loading without JS -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMDAiIGZpbGw9IiMwZjE3MmEiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMjgwIiBmaWxsPSIjZmZmZmZmIiBkeT0iLjA1ZW0iPkFpPC90ZXh0Pjwvc3ZnPg==" />
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMDAiIGZpbGw9IiMwZjE3MmEiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMjgwIiBmaWxsPSIjZmZmZmZmIiBkeT0iLjA1ZW0iPkFpPC90ZXh0Pjwvc3ZnPg==" />
+    
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="theme-color" content="#f8fafc" />
     
@@ -143,28 +145,11 @@
   }
 }
 </script>
-<!-- Dynamic Logo & PWA Manifest Injection -->
+<!-- Dynamic PWA Manifest Injection -->
 <script>
-  // 1. Generate Custom SVG Logo (Brand: "Ai" in box)
-  // Matching color: #0f172a (ink-900)
-  const svgLogo = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="100" fill="#0f172a"/><text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-family="serif" font-weight="bold" font-size="280" fill="#ffffff" dy=".05em">Ai</text></svg>`;
-  
-  // Convert to Data URI
-  const logoUrl = `data:image/svg+xml;base64,${btoa(svgLogo)}`;
+  // Reuse the hardcoded base64 logo for the manifest
+  const logoUrl = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMDAiIGZpbGw9IiMwZjE3MmEiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMjgwIiBmaWxsPSIjZmZmZmZmIiBkeT0iLjA1ZW0iPkFpPC90ZXh0Pjwvc3ZnPg==";
 
-  // 2. Set Favicon
-  const favicon = document.getElementById('favicon');
-  if(favicon) {
-      favicon.href = logoUrl;
-  }
-  
-  // Also add Apple Touch Icon dynamically
-  const appleIcon = document.createElement('link');
-  appleIcon.rel = 'apple-touch-icon';
-  appleIcon.href = logoUrl;
-  document.head.appendChild(appleIcon);
-
-  // 3. Create Manifest
   const manifest = {
     "name": "AI Prompting Handbook",
     "short_name": "AI Handbook",
