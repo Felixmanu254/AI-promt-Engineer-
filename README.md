@@ -1,20 +1,23 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# AI Prompt Engineering Handbook
 
-# Run and deploy your AI Studio app
+An interactive handbook for learning prompt engineering, discovering AI tools, and improving prompts with Gemini.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/drive/12GVXI6LOoDhn-6upErPqe_RifQJm3d_O
+- Prompt-engineering guide and curated learning resources
+- AI tool directory
+- Prompt improver powered by Gemini
+- Light and dark themes
 
-## Run Locally
+## Run locally
 
-**Prerequisites:**  Node.js
+Prerequisites: Node.js and npm.
 
+1. Install dependencies: `npm install`
+2. Add your Gemini API key as `API_KEY` in `.env.local`.
+3. Start the development server: `npm run dev`
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Links
+
+- [Live demo](https://ai-promt-engineer.vercel.app)
+- [Source code](https://github.com/Felixmanu254/AI-promt-Engineer-)
